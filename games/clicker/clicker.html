@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Animal Collector</title>
+
+    <link rel="stylesheet" href="clicker.css">
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <a href="../../index.html" class="back-button">
+            &larr; Back to Home
+        </a>
+
+        <h1>ANIMAL COLLECTOR</h1>
+
+        <button id="reset-game-button" class="reset-game-button">
+            Reset Game
+        </button>
+    </header>
+
+    <main class="game-container">
+
+        <div class="overview-panel">
+
+            <section class="stats-panel">
+
+                <div class="stat">
+                    <span>Currency</span>
+                    <strong id="currency">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Per Click</span>
+                    <strong id="click-power">1</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Per Second</span>
+                    <strong id="clicks-per-second">0</strong>
+                </div>
+                <div class="stat animal-tracker-stat" id="animal-tracker-stat">
+                    <span>Animal Tracker</span>
+
+                    <div class="tracker-countdown">
+                        <div class="tracker-circle" id="tracker-circle">
+                            <span id="tracker-countdown">10</span>
+                        </div>
+
+                        <span class="tracker-label" id="tracker-label">Next attempt</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="chance-panel">
+
+                <h2>Discovery Chances</h2>
+
+                <p>
+                    Chance to discover an animal:
+                    <strong id="animal-chance">0%</strong>
+                </p>
+
+                <div class="chance-row">
+                    <span>Common</span>
+                    <strong id="common-chance">0%</strong>
+                </div>
+
+                <div class="chance-row">
+                    <span>Rare</span>
+                    <strong id="rare-chance">0%</strong>
+                </div>
+
+                <div class="chance-row">
+                    <span>Epic</span>
+                    <strong id="epic-chance">0%</strong>
+                </div>
+
+                <div class="chance-row">
+                    <span>Mythical</span>
+                    <strong id="mythical-chance">0%</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <nav class="game-navigation">
+
+            <button class="nav-button active" data-screen="main-screen">
+                Wilderness
+            </button>
+
+            <button class="nav-button" data-screen="upgrades-screen">
+                Upgrades
+                <span id="upgrade-nav-count">4</span>
+            </button>
+
+            <button class="nav-button" data-screen="collection-screen">
+                Animal Collection
+                <span id="collection-nav-count">0/12</span>
+            </button>
+
+        </nav>
+
+
+        <section id="main-screen" class="game-screen active">
+
+            <div class="click-area">
+
+                <h2>Click to earn currency</h2>
+
+                <p>Every click has a chance to discover a new animal.</p>
+
+                <button id="main-click-button" class="main-click-button">
+                    <img src="../../img/clicker/grass.png" alt="Main game image">
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+        <section id="upgrades-screen" class="game-screen">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Upgrade Shop</h2>
+                </div>
+            </div>
+
+            <div id="upgrade-list" class="upgrade-list"></div>
+
+        </section>
+
+
+
+        <section id="collection-screen" class="game-screen">
+
+            <div class="section-heading collection-heading">
+                <div>
+                    <h2>Animal Collection</h2>
+                    <p>Discover animals and unlock their permanent bonuses.</p>
+                </div>
+
+                <div class="collection-controls">
+                    <div class="collection-switch">
+                        <button
+                            id="regular-collection-button"
+                            class="collection-tab active"
+                            type="button"
+                        >
+                            Regular
+                        </button>
+
+                        <button
+                            id="variant-collection-button"
+                            class="collection-tab"
+                            type="button"
+                        >
+                            Variants
+                        </button>
+                    </div>
+
+                    <span id="collection-count">0 / 24</span>
+                </div>
+            </div>
+
+            <div id="animal-collection" class="animal-grid"></div>
+
+        </section>
+
+    </main>
+
+
+    <div id="animal-popup" class="popup-overlay" hidden>
+
+        <div class="animal-popup">
+
+            <button id="close-popup-button" class="close-popup">
+                &times;
+            </button>
+
+            <p class="popup-subtitle" hidden>NEW DISCOVERY</p>
+
+            <h2 class="popup-discovery-title" hidden>You discovered an animal!</h2>
+
+            <img id="popup-animal-image" src="../../img/clicker/animals/test.jpg" alt="New animal">
+
+            <h3 id="popup-animal-name">Forest Fox</h3>
+
+            <span id="popup-animal-rarity" class="animal-rarity rarity-common">
+                Common
+            </span>
+
+            <p id="popup-animal-description"></p>
+
+            <div class="popup-bonus">
+                <span>Permanent Bonus</span>
+                <strong id="popup-animal-bonus"></strong>
+            </div>
+
+            <button id="confirm-popup-button" class="popup-confirm">
+                :)
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <footer class="footer">
+           
+    </footer>
+
+
+    <script type="module" src="js/ui.js"></script>
+
+</body>
+</html>

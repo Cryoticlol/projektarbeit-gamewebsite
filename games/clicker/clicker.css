@@ -1,0 +1,1085 @@
+/* ========================================
+   1. GENERAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #202d28 0%,
+            #151d19 65%,
+            #101512 100%
+        );
+}
+
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px 24px;
+
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-bar h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.back-button {
+    padding: 9px 13px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.reset-game-button {
+    padding: 9px 14px;
+
+    background: #382323;
+    color: white;
+
+    border: 1px solid #8b4545;
+    border-radius: 7px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+.reset-game-button:hover {
+    background: #633333;
+}
+
+
+/* ========================================
+   3. MAIN LAYOUT
+======================================== */
+
+.game-container {
+    width: calc(100% - 48px);
+    max-width: 1500px;
+
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.section-heading p {
+    margin: 7px 0 0;
+    color: #aab5ae;
+    font-size: 13px;
+}
+
+.section-heading > span {
+    padding: 7px 12px;
+
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+
+    color: #a7e7bd;
+    font-weight: bold;
+}
+
+.section-description {
+    margin-top: -8px;
+    margin-bottom: 20px;
+    color: #aab5ae;
+}
+
+
+/* ========================================
+   4. OVERVIEW: STATISTICS AND CHANCES
+======================================== */
+
+.overview-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: stretch;
+}
+
+/* Statistics */
+
+.stats-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 14px;
+
+    background: #202820;
+    border: 1px solid #46564a;
+    border-radius: 7px;
+}
+
+.stat span {
+    color: #b7c5bb;
+    font-size: 11px;
+}
+
+.stat strong {
+    color: #8de0ad;
+    font-size: 16px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* Animal Tracker */
+
+.animal-tracker-stat {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.animal-tracker-stat[hidden] {
+    display: none !important;
+}
+
+.tracker-countdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tracker-circle {
+    --tracker-progress: 0deg;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #22c55e var(--tracker-progress),
+        #333 var(--tracker-progress)
+    );
+}
+
+.tracker-circle::before {
+    content: "";
+    position: absolute;
+
+    width: 32px;
+    height: 32px;
+
+    background: #1a1a1a;
+    border-radius: 50%;
+}
+
+.tracker-circle span {
+    position: relative;
+    z-index: 1;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.tracker-label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.tracker-inactive {
+    opacity: 0.5;
+}
+
+.tracker-inactive .tracker-circle {
+    border-color: #666;
+}
+
+.tracker-inactive .tracker-label {
+    color: #888;
+}
+
+/* Discovery Chances */
+
+.chance-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 12px 16px;
+
+    background: #202a35;
+    border: 1px solid #3b4b5c;
+    border-radius: 10px;
+}
+
+.chance-panel h2 {
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.chance-panel p {
+    margin: 5px 0 8px;
+
+    color: #d0d8d2;
+    font-size: 11px;
+}
+
+.chance-panel .chance-row {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 4px 0;
+
+    border-bottom: 1px solid #3b4b5c;
+    font-size: 11px;
+}
+
+.chance-panel .chance-row:last-child {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   5. NAVIGATION
+======================================== */
+
+.game-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 22px 0;
+}
+
+.nav-button {
+    padding: 11px 19px;
+
+    background: #202820;
+    color: white;
+
+    border: 1px solid #46564a;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    border-color: #65c991;
+}
+
+.nav-button.active {
+    background: #65c991;
+    color: #10251a;
+    border-color: #65c991;
+}
+
+.nav-button span {
+    display: inline-block;
+    margin-left: 7px;
+
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   6. GAME SCREENS
+======================================== */
+
+.game-screen {
+    display: none;
+    animation: screen-appear 0.2s ease-out;
+}
+
+.game-screen.active {
+    display: block;
+}
+
+@keyframes screen-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   7. MAIN CLICK AREA
+======================================== */
+
+.click-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 20px;
+    padding: 25px 15px;
+
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+.click-area h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    text-align: center;
+}
+
+.click-area p {
+    margin: 0 0 20px;
+    color: #b7c5bb;
+    text-align: center;
+}
+
+.main-click-button {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+
+    margin: 15px auto;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    cursor: pointer;
+    line-height: 0;
+}
+
+.main-click-button img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: min(90vw, 600px);
+    max-height: 500px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    transition: filter 0.15s;
+}
+
+.main-click-button:hover img {
+    filter: brightness(1.08);
+}
+
+.main-click-button:active img {
+    transform: scale(0.97);
+}
+
+.main-click-button:focus-visible {
+    outline: 2px solid #65c991;
+    outline-offset: 5px;
+}
+
+.main-click-button.clicked img {
+    animation: click-pop 0.15s ease-out;
+}
+
+@keyframes click-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.94);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ========================================
+   8. FLOATING CURRENCY
+======================================== */
+
+.floating-currency {
+    position: fixed;
+    z-index: 2000;
+
+    pointer-events: none;
+
+    color: #8de0ad;
+    font-size: 20px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+
+    transform: translate(-50%, -50%);
+
+    animation: currency-float 0.9s ease-out forwards;
+}
+
+@keyframes currency-float {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--float-x)),
+                calc(-50% - 85px)
+            );
+    }
+}
+
+
+/* ========================================
+   9. UPGRADES
+======================================== */
+
+.upgrade-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+}
+
+.upgrade-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px;
+
+    background: #202820;
+    border: 1px solid #46564a;
+    border-radius: 10px;
+
+    transition: border-color 0.2s;
+}
+
+.upgrade-card:hover {
+    border-color: #65c991;
+}
+
+.upgrade-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.upgrade-info strong {
+    font-size: 16px;
+}
+
+.upgrade-info span {
+    color: #aab5ae;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.upgrade-info small {
+    color: #8de0ad;
+}
+
+.upgrade-button {
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+
+    background: #65c991;
+    color: #10251a;
+
+    border: none;
+    border-radius: 7px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+.upgrade-button:hover:not(:disabled) {
+    background: #85e0ad;
+}
+
+.upgrade-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   10. ANIMAL COLLECTION
+======================================== */
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    align-items: stretch;
+    gap: 14px;
+}
+
+.animal-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+    height: 100%;
+    padding: 14px;
+
+    background: #202820;
+    border: 1px solid #46564a;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.animal-card.locked {
+    opacity: 0.45;
+}
+
+.animal-image {
+    width: 100%;
+    max-width: 125px;
+    aspect-ratio: 1;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.animal-card h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.animal-card p {
+    margin: 0;
+
+    color: #aab5ae;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.animal-bonus {
+    color: #8de0ad !important;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+/* Collection Switch */
+
+.collection-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.collection-switch {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+
+    background: rgba(128, 128, 128, 0.15);
+    border-radius: 8px;
+}
+
+.collection-tab {
+    padding: 8px 14px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.collection-tab:hover {
+    background: rgba(128, 128, 128, 0.15);
+}
+
+.collection-tab.active {
+    background: #2563eb;
+    color: white;
+}
+
+
+/* ========================================
+   11. RARITY BADGES
+======================================== */
+
+.animal-rarity {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.rarity-common {
+    background: #46564a;
+    color: #d3ded5;
+}
+
+.rarity-rare {
+    background: #254c80;
+    color: #a8d1ff;
+}
+
+.rarity-epic {
+    background: #583477;
+    color: #e0b5ff;
+}
+
+.rarity-mythical {
+    background: rgba(0, 229, 255, 0.15);
+    color: #00e5ff;
+    border: 1px solid #00e5ff;
+}
+
+
+/* ========================================
+   12. ANIMAL DISCOVERY POPUP
+======================================== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.popup-overlay[hidden] {
+    display: none;
+}
+
+.animal-popup {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: #202820;
+    border: 1px solid #65c991;
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+
+    animation: popup-appear 0.25s ease-out;
+}
+
+@keyframes popup-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-popup {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    width: 32px;
+    height: 32px;
+
+    background: transparent;
+    border: none;
+
+    color: #aab5ae;
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.close-popup:hover {
+    color: white;
+}
+
+.popup-subtitle {
+    margin: 0 0 8px;
+
+    color: #8de0ad;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.animal-popup h2 {
+    margin: 0 0 20px;
+    font-size: 23px;
+}
+
+.animal-popup > img {
+    display: block;
+
+    width: 180px;
+    height: 180px;
+
+    margin: 0 auto 18px;
+
+    object-fit: contain;
+
+    border: 3px solid #65c991;
+    border-radius: 12px;
+}
+
+.animal-popup h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.animal-popup > p:not(.popup-subtitle) {
+    color: #b7c5bb;
+    line-height: 1.5;
+}
+
+#popup-animal-rarity {
+    margin-bottom: 8px;
+}
+
+.popup-bonus {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 20px 0;
+    padding: 15px;
+
+    background: rgba(101, 201, 145, 0.1);
+    border: 1px solid rgba(101, 201, 145, 0.3);
+    border-radius: 8px;
+}
+
+.popup-bonus span {
+    color: #aab5ae;
+    font-size: 13px;
+}
+
+.popup-bonus strong {
+    color: #8de0ad;
+    font-size: 17px;
+}
+
+.popup-confirm {
+    width: 100%;
+    padding: 13px;
+
+    background: #65c991;
+    color: #10251a;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.popup-confirm:hover {
+    background: #85e0ad;
+}
+
+
+/* ========================================
+   13. FOOTER
+======================================== */
+
+.footer {
+    padding: 25px;
+    margin-top: 30px;
+
+    color: #84958a;
+    font-size: 13px;
+    text-align: center;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* ========================================
+   14. RESPONSIVE DESIGN
+======================================== */
+
+/* Tablet and smaller desktop screens */
+
+@media (max-width: 900px) {
+    .game-container {
+        width: calc(100% - 32px);
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .upgrade-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Mobile screens */
+
+@media (max-width: 650px) {
+    .overview-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+
+    .stats-panel .stat {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .top-bar h1 {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .back-button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .reset-game-button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .game-container {
+        width: calc(100% - 24px);
+        padding: 16px 0;
+    }
+
+    .stats-panel {
+        gap: 6px;
+    }
+
+    .stat {
+        padding: 7px;
+    }
+
+    .stat span {
+        font-size: 10px;
+    }
+
+    .stat strong {
+        font-size: 14px;
+    }
+
+    .game-navigation {
+        gap: 7px;
+        margin: 16px 0;
+    }
+
+    .nav-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .click-area {
+        padding: 20px 10px;
+    }
+
+    .click-area h2 {
+        font-size: 20px;
+    }
+
+    .click-area p {
+        font-size: 13px;
+    }
+
+    .main-click-button img {
+        max-width: 85vw;
+        max-height: 400px;
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .animal-card {
+        padding: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .collection-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .collection-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .collection-tab {
+        padding: 7px 10px;
+    }
+
+    .animal-popup {
+        padding: 25px 18px;
+    }
+
+    .animal-popup > img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .animal-popup h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* Very narrow mobile screens */
+
+@media (max-width: 400px) {
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar h1 {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .back-button,
+    .reset-game-button {
+        padding: 6px;
+        font-size: 10px;
+    }
+}

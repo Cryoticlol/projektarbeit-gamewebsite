@@ -81,9 +81,7 @@ resetButton.addEventListener("click", () => {
 //   3. MAIN INTERFACE
 
 function formatChance(chance) {
-    const percentage = Math.round(chance * 200) / 2;
-
-    return percentage.toFixed(1).replace(/\.0$/, "") + "%";
+    return (chance * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
 }
 
 
@@ -343,6 +341,7 @@ function renderCollection() {
             card.addEventListener("click", () => {
                 if (popupIsOpen) return;
 
+                popupCanClose = true;
                 showAnimalPopup(animal, false);
             });
         }

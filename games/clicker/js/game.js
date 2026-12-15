@@ -16,6 +16,7 @@ let animalTrackerNextAttempt = null;
 export const state = {
     currency: 0,
     totalClicks: 0,
+    clicksSinceLastAnimal: 0,
     ownedAnimals: [],
 
     clickPowerLevel: 0,
@@ -59,7 +60,7 @@ export function formatNumber(number) {
         });
     }
 
-    return Number(number.toFixed(2)).toString();
+    return Number(number.toFixed(3)).toString();
 }
 
 
@@ -93,6 +94,7 @@ export function getOwnedBonuses() {
 
     if (state.animalBonusBoostLevel > 0) {
         for (const bonus in bonuses) {
+            if (bonus === "animalPct") continue;
             if (bonus.endsWith("Pct")) {
                 bonuses[bonus] = Math.round(
                     bonuses[bonus] * 1.5 * 10000
@@ -116,7 +118,7 @@ export function getAnimalChance() {
 
     return Math.min(
         BASE_ANIMAL_CHANCE +
-        state.animalLuckLevel * 0.005 +
+        state.animalLuckLevel * 0.0025 +
         bonuses.animalPct,
         0.5
     );
@@ -202,9 +204,10 @@ export function manualClick() {
     const value = getClickValue();
 
     state.totalClicks++;
+    state.clicksSinceLastAnimal++;
 
     addCurrency(value);
-    tryUnlockAnimal();
+    tryUnlockAnimal(true);
 
     return value;
 }
@@ -261,12 +264,21 @@ function selectAnimalForDiscovery(availableAnimals) {
 }
 
 
-function tryUnlockAnimal() {
+function tryUnlockAnimal(isManualClick = false) {
     const availableAnimals = getAvailableAnimals();
 
     if (availableAnimals.length === 0) return;
 
-    if (Math.random() >= getAnimalChance()) return;
+    const guaranteedFirstAnimal = isManualClick && state.ownedAnimals.length === 0 && state.totalClicks >= 25;
+
+    const pityActive = isManualClick && state.clicksSinceLastAnimal >= 81;
+
+    if (guaranteedFirstAnimal) {
+    } else if (pityActive) {
+        if (Math.random() >= 0.25) return;
+    } else {
+        if (Math.random() >= getAnimalChance()) return;
+    }
 
     const animal = selectAnimalForDiscovery(availableAnimals);
 
@@ -275,6 +287,8 @@ function tryUnlockAnimal() {
     const discoveredAnimals = [animal];
 
     state.ownedAnimals.push(animal.id);
+
+    state.clicksSinceLastAnimal = 0;
 
     if (
         state.doubleDiscoveryLevel > 0 &&
@@ -569,6 +583,7 @@ export function loadGame() {
 export function resetGame() {
     state.currency = 0;
     state.totalClicks = 0;
+    state.clicksSinceLastAnimal = 0;
     state.ownedAnimals = [];
 
     state.clickPowerLevel = 0;

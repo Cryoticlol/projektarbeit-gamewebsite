@@ -87,8 +87,8 @@ export const animals = [
         rarity: "common",
         description: "European robins are famously territorial and may attack their own reflection, mistaking it for a rival.",
         image: "../../img/clicker/animals/robin.png",
-        bonusText: "+0,5% animal discovery chance",
-        bonuses: { animalPct: 0.005 }
+        bonusText: "+0,25% animal discovery chance",
+        bonuses: { animalPct: 0.0025 }
     },
     {
         id: "toad",
@@ -123,8 +123,8 @@ export const animals = [
         rarity: "rare",
         description: "Some glass frogs can make their blood less visible by hiding most of their red blood cells in their liver while resting.",
         image: "../../img/clicker/animals/frogs.png",
-        bonusText: "+1% animal discovery chance",
-        bonuses: { animalPct: 0.01 }
+        bonusText: "+0,5% animal discovery chance",
+        bonuses: { animalPct: 0.005 }
     },
     {
         id: "wolf",
@@ -168,8 +168,8 @@ export const animals = [
         rarity: "epic",
         description: "In Japanese folklore, foxes are regarded as sacred animals and messengers of the deity Inari.",
         image: "../../img/clicker/animals/fox.png",
-        bonusText: "1% mythical animal chance, +1% animal discovery chance",
-        bonuses: { mythicalPct: 0.01, animalPct: 0.012 }
+        bonusText: "1,5% mythical animal chance, +0,5% animal discovery chance",
+        bonuses: { mythicalPct: 0.015, animalPct: 0.005 }
     },
     {
         id: "raccoon",
@@ -177,8 +177,8 @@ export const animals = [
         rarity: "epic",
         description: "Raccoons have extremely sensitive front paws and can recognise objects through touch alone.",
         image: "../../img/clicker/animals/raccoon.png",
-        bonusText: "+2% animal discovery chance",
-        bonuses: { animalPct: 0.02 }
+        bonusText: "+1% animal discovery chance",
+        bonuses: { animalPct: 0.01 }
     },
     {
         id: "penguin",
@@ -434,7 +434,7 @@ export const upgrades = [
     {
         id: "animalLuck",
         name: "Animal Attraction",
-        description: "+0.5% animal discovery chance",
+        description: "+0.25% animal discovery chance",
         baseCost: 100,
         multiplier: 1.5,
         effect: "animal",

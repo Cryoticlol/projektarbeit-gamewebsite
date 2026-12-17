@@ -1,9 +1,4 @@
 const modeSelect = document.getElementById("game-mode");
-const topicSelect = document.getElementById("game-topic");
-const quizCard = document.querySelector(".fact-card");
-const loadingState = document.getElementById("loading-state");
-const dataMessage = document.getElementById("data-message");
-const retryLoading = document.getElementById("retry-loading");
 const questionContent = document.getElementById("question-content");
 const questionKind = document.getElementById("question-kind");
 const questionProgress = document.getElementById("question-progress");
@@ -18,7 +13,9 @@ const checkEstimate = document.getElementById("check-estimate");
 const feedback = document.getElementById("feedback");
 const feedbackTitle = document.getElementById("feedback-title");
 const feedbackText = document.getElementById("feedback-text");
-const factSource = document.getElementById("fact-source");
+const estimateResult = document.getElementById("estimate-result");
+const estimateCloseness = document.getElementById("estimate-closeness");
+const estimateMeter = document.getElementById("estimate-meter");
 const nextButton = document.getElementById("next-question");
 const emptyState = document.getElementById("empty-state");
 const roundComplete = document.getElementById("round-complete");
@@ -28,81 +25,36 @@ const numberFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 20 });
 let questions = [];
 let questionIndex = 0;
 let answered = false;
-let roundRequest = 0;
-let isLoading = false;
-const seenBySelection = new Map();
-let seenQuestions = new Set();
 
 // Fehlerhafte Facts überspringen, damit die übrigen Fragen spielbar bleiben.
 function isValidFact(fact) {
     if (!fact || typeof fact.question !== "string" || !fact.question.trim()) return false;
-    if (!["films", "history", "geography"].includes(fact.topic)) return false;
     if (!Number.isFinite(fact.answer)) return false;
-    if (["number", "estimate"].includes(fact.type)) return fact.answer >= 0;
-    if (fact.type === "timeline") {
-        return Number.isInteger(fact.answer) && fact.answer > 0
-            && (fact.reference === undefined || Number.isFinite(fact.reference) && fact.answer !== fact.reference);
-    }
-    return fact.type === "comparison" && fact.answer >= 0
-        && Number.isFinite(fact.reference) && fact.answer !== fact.reference;
+    if (fact.type === "estimate") return fact.answer >= 0;
+    if (fact.type !== "timeline" && fact.type !== "comparison") return false;
+    return Number.isFinite(fact.reference) && fact.answer !== fact.reference;
 }
 
-const availableFacts = FACTS.filter(isValidFact).map((fact, index) => ({ ...fact, id: fact.id || `local-${index}` }));
+const availableFacts = FACTS.filter(isValidFact);
 if (availableFacts.length !== FACTS.length) {
-    console.warn("FactCheck skipped invalid entries in facts.js. Check their topic, type, question, answer and reference.");
+    console.warn("FactCheck skipped invalid entries in facts.js. Check their type, question, answer and reference.");
 }
 
-async function startRound(force = false) {
-    const requestId = ++roundRequest;
-    const topic = topicSelect.value;
-    const mode = modeSelect.value;
-    const selection = `${topic}-${mode}`;
-    if (!seenBySelection.has(selection)) seenBySelection.set(selection, new Set());
-    const previousQuestions = seenBySelection.get(selection);
-    isLoading = true;
-    answered = false;
-    questions = [];
-    loadingState.hidden = false;
-    questionContent.hidden = true;
-    roundComplete.hidden = true;
-    emptyState.hidden = true;
-    feedback.hidden = true;
-    retryLoading.hidden = true;
-    dataMessage.textContent = "";
-    quizCard.setAttribute("aria-busy", "true");
+function startRound() {
+    questions = availableFacts.filter((fact) => {
+        if (modeSelect.value === "timeline") return fact.type === "timeline";
+        if (modeSelect.value === "numbers") return fact.type !== "timeline";
+        return true;
+    });
 
-    let result;
-    try {
-        result = await WikidataFacts.load(topic, force);
-        const unseen = result.records.filter((fact) => WikidataFacts.matchesMode(fact, mode)
-            && !previousQuestions.has(fact.id));
-        if (requestId === roundRequest && !force && !result.failed.length
-            && previousQuestions.size > 0 && unseen.length < 10) {
-            result = await WikidataFacts.load(topic, true);
+    if (modeSelect.value === "mixed") {
+        for (let index = questions.length - 1; index > 0; index--) {
+            const randomIndex = Math.floor(Math.random() * (index + 1));
+            [questions[index], questions[randomIndex]] = [questions[randomIndex], questions[index]];
         }
-    } catch {
-        result = { records: [], failed: topic === "all" ? ["films", "history", "geography"] : [topic] };
     }
-    // Eine ältere Antwort darf die neu gewählte Kategorie nicht überschreiben.
-    if (requestId !== roundRequest) return;
-
-    const savedFacts = availableFacts.filter((fact) => topic === "all" || fact.topic === topic);
-    // Live-Einträge stehen zuerst, damit veraltete Offline-Kopien sie nicht ersetzen.
-    const liveIds = new Set(result.records.map((fact) => fact.id));
-    const pool = result.records.concat(savedFacts.filter((fact) => !liveIds.has(fact.id)));
-    seenQuestions = previousQuestions;
-    questions = WikidataFacts.createRound(pool, mode, seenQuestions);
 
     questionIndex = 0;
-    isLoading = false;
-    loadingState.hidden = true;
-    quizCard.setAttribute("aria-busy", "false");
-    const hasMissingTopics = result.failed.length > 0;
-    const requestedCount = topic === "all" ? 3 : 1;
-    dataMessage.textContent = !hasMissingTopics ? "Wikidata and saved facts"
-        : result.failed.length === requestedCount ? "Wikidata is unavailable. Playing saved questions."
-        : "Some Wikidata topics are unavailable. Using saved questions where needed.";
-    retryLoading.hidden = !hasMissingTopics;
     showQuestion();
 }
 
@@ -111,8 +63,11 @@ function showQuestion() {
     feedback.hidden = true;
     feedbackTitle.textContent = "";
     feedbackText.textContent = "";
-    factSource.hidden = true;
-    factSource.removeAttribute("href");
+    estimateResult.hidden = true;
+    estimateResult.removeAttribute("data-rating");
+    estimateCloseness.textContent = "";
+    estimateMeter.value = 0;
+    estimateMeter.removeAttribute("aria-valuetext");
     emptyState.hidden = true;
     roundComplete.hidden = true;
     questionContent.hidden = true;
@@ -128,7 +83,6 @@ function showQuestion() {
     }
 
     const fact = questions[questionIndex];
-    seenQuestions.add(fact.id);
     const isEstimate = fact.type === "estimate";
     questionContent.hidden = false;
     questionTitle.textContent = fact.question;
@@ -137,7 +91,6 @@ function showQuestion() {
     referenceNumber.textContent = "";
     if (!isEstimate) {
         referenceNumber.textContent = fact.type === "timeline" ? String(fact.reference) : numberFormat.format(fact.reference);
-        if (fact.type === "comparison" && fact.unit) referenceNumber.textContent += ` ${fact.unit}`;
     }
     answerChoices.hidden = isEstimate;
     estimateForm.hidden = !isEstimate;
@@ -151,8 +104,6 @@ function showQuestion() {
     } else {
         questionKind.textContent = fact.type === "timeline" ? "Before or after?" : "Higher or lower?";
     }
-    const topicLabels = { films: "Films", history: "History", geography: "Geography" };
-    questionKind.textContent = `${topicLabels[fact.topic]} · ${questionKind.textContent}`;
 
     const labels = fact.type === "timeline" ? ["Before", "After"] : ["Lower", "Higher"];
     answerButtons.forEach((button, index) => {
@@ -173,22 +124,11 @@ function showFeedback(title, text) {
     checkEstimate.disabled = true;
     feedbackTitle.textContent = title;
     feedbackText.textContent = text;
-    const fact = questions[questionIndex];
-    try {
-        const source = new URL(fact.source);
-        if (source.protocol === "https:") {
-            factSource.href = source.href;
-            factSource.textContent = source.hostname === "www.wikidata.org" ? "Source on Wikidata" : "View source";
-            factSource.hidden = false;
-        }
-    } catch {
-        // Eigene Fragen können ohne Quellenlink angelegt werden.
-    }
     feedback.hidden = false;
 }
 
 function handleChoice(selectedIndex) {
-    if (answered || isLoading || !questions[questionIndex]) return;
+    if (answered || !questions[questionIndex]) return;
 
     const fact = questions[questionIndex];
     const correctIndex = fact.answer < fact.reference ? 0 : 1;
@@ -201,33 +141,61 @@ function handleChoice(selectedIndex) {
     showFeedback(isCorrect ? "Correct!" : "Not quite.", explanation);
 }
 
+function getEstimateFeedback(guess, answer) {
+    const difference = Math.abs(guess - answer);
+    // Bei einer Antwort von 0 gibt es keinen relativen Toleranzbereich.
+    const relativeError = answer === 0 ? (difference === 0 ? 0 : Infinity) : difference / answer;
+    const tolerance = Number.EPSILON * 4;
+    let title = "Not quite.";
+    let rating = "off";
+
+    if (difference === 0) {
+        title = "Perfect!";
+        rating = "perfect";
+    } else if (relativeError <= 0.1 + tolerance) {
+        title = "Very close!";
+        rating = "close";
+    } else if (relativeError <= 0.25 + tolerance) {
+        title = "Good guess!";
+        rating = "good";
+    }
+
+    // 100 % bleibt einem exakten Treffer vorbehalten.
+    const closeness = difference === 0 ? 100 : Math.max(0, Math.min(99, Math.floor((1 - relativeError + tolerance) * 100)));
+    return { title, rating, closeness };
+}
+
 function handleEstimate(event) {
     event.preventDefault();
-    if (answered || isLoading || !questions[questionIndex]) return;
+    if (answered || !questions[questionIndex]) return;
 
     const guess = estimateInput.valueAsNumber;
     if (!Number.isFinite(guess) || guess < 0) return;
 
     const fact = questions[questionIndex];
     const unit = fact.unit ? ` ${fact.unit}` : "";
-    const title = guess === fact.answer ? "Exactly right!" : `Answer ${numberFormat.format(fact.answer)}${unit}`;
-    let text = `Your estimate was ${numberFormat.format(guess)}${unit}.`;
+    const result = getEstimateFeedback(guess, fact.answer);
+    let text = `The answer is ${numberFormat.format(fact.answer)}${unit}.`;
+    if (guess !== fact.answer) text += ` Your estimate was ${numberFormat.format(guess)}${unit}.`;
     if (fact.explanation) text += ` ${fact.explanation}`;
-    showFeedback(title, text);
+    showFeedback(result.title, text);
+    estimateCloseness.textContent = `${result.closeness}%`;
+    estimateMeter.value = result.closeness;
+    estimateMeter.setAttribute("aria-valuetext", `${result.closeness}% close to the correct answer. ${result.title}`);
+    estimateResult.dataset.rating = result.rating;
+    estimateResult.hidden = false;
 }
 
-modeSelect.addEventListener("change", () => startRound());
-topicSelect.addEventListener("change", () => startRound());
-retryLoading.addEventListener("click", () => startRound(true));
+modeSelect.addEventListener("change", startRound);
 answerButtons.forEach((button, index) => {
     button.addEventListener("click", () => handleChoice(index));
 });
 estimateForm.addEventListener("submit", handleEstimate);
 nextButton.addEventListener("click", () => {
-    if (!answered || isLoading) return;
+    if (!answered) return;
     questionIndex++;
     showQuestion();
 });
-playAgain.addEventListener("click", () => startRound());
+playAgain.addEventListener("click", startRound);
 
 startRound();

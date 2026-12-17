@@ -1,0 +1,745 @@
+/* Human Benchmark - dunkles Design wie die Startseite */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: white;
+    text-align: center;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Kopfzeile ---------- */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+}
+
+.top-bar h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.back-button,
+.header-placeholder {
+    width: 160px; /* gleich breit, damit der Titel mittig bleibt */
+}
+
+.back-button {
+    color: #aaaaaa;
+    text-decoration: none;
+    text-align: left;
+}
+
+.back-button:hover {
+    color: white;
+}
+
+.subtitle {
+    color: #aaaaaa;
+    font-size: 18px;
+    margin: 0 0 25px;
+}
+
+/* ---------- Uebersicht ---------- */
+
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.test-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 25px 20px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.test-card:hover {
+    background-color: #383838;
+    transform: scale(1.03);
+}
+
+.test-card .icon        { font-size: 40px; }
+.test-card .name        { font-size: 22px; font-weight: bold; }
+.test-card .description { color: #aaaaaa; font-size: 15px; }
+.test-card .card-best   { margin-top: 6px; color: #4fa3ff; font-size: 14px; }
+
+/* noch nicht fertige Tests */
+.test-card.soon {
+    cursor: default;
+    opacity: 0.45;
+    border-style: dashed;
+}
+
+.test-card.soon:hover {
+    background-color: #252525;
+    transform: none;
+}
+
+.test-card.soon .card-best {
+    color: #aaaaaa;
+}
+
+/* ---------- Ansicht eines Tests ---------- */
+
+#test-view {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.test-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.test-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.best {
+    color: #aaaaaa;
+    min-width: 130px;
+    text-align: right;
+}
+
+.best b {
+    color: white;
+}
+
+.small-button {
+    min-width: 130px;
+    padding: 8px 14px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.small-button:hover {
+    background-color: #383838;
+}
+
+/* ---------- Ergebnis-Bildschirm ---------- */
+
+.result {
+    padding: 60px 20px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 12px;
+}
+
+.result-label   { color: #aaaaaa; font-size: 18px; }
+.result-score   { font-size: 64px; font-weight: bold; margin: 10px 0; }
+.new-best       { color: #4caf50; font-weight: bold; margin-bottom: 10px; }
+.result-details { color: #aaaaaa; margin-bottom: 30px; }
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.big-button {
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #2b87d1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.big-button:hover {
+    filter: brightness(1.15);
+}
+
+.big-button.secondary {
+    background-color: #383838;
+}
+
+/* ---------- Test 1: Reaktionszeit ---------- */
+
+.reaction-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 380px;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.reaction-box .big   { font-size: 48px; font-weight: bold; }
+.reaction-box .small { font-size: 18px; margin-top: 12px; opacity: 0.85; }
+
+.reaction-box.idle  { background-color: #2b87d1; }
+.reaction-box.wait  { background-color: #c62828; }
+.reaction-box.go    { background-color: #2e9d4a; }
+.reaction-box.early { background-color: #ef8c22; }
+
+/* ---------- Test 2: Farbunterschied ---------- */
+
+.color-info {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+.color-info b {
+    color: white;
+}
+
+#color-lives {
+    color: #ff5252;
+    letter-spacing: 3px;
+}
+
+.color-grid {
+    display: grid;
+    gap: 6px;
+    width: min(420px, 100%);
+    aspect-ratio: 1;  /* quadratisch */
+    margin: 0 auto;
+}
+
+.color-tile {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.color-tile.wrong {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.color-tile.correct {
+    outline: 4px solid white;
+    outline-offset: -4px;
+}
+
+.hint {
+    color: #aaaaaa;
+}
+
+/* ---------- Test 3: Aim Trainer ---------- */
+
+.aim-info {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+.aim-info b {
+    color: white;
+}
+
+.aim-field {
+    position: relative;
+    height: 420px;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: crosshair;
+    user-select: none;
+}
+
+.aim-start {
+    margin-top: 60px;
+    font-size: 20px;
+    pointer-events: none; /* Klicks gehen durch den Text hindurch */
+}
+
+.aim-start span {
+    color: #aaaaaa;
+    font-size: 16px;
+}
+
+/* Zielscheibe: rote und weisse Ringe */
+.aim-target {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        #ff5252 0 18%, white 19% 37%, #ff5252 38% 56%, white 57% 75%, #ff5252 76%);
+    cursor: crosshair;
+    animation: pop-in 0.12s ease-out;
+}
+
+@keyframes pop-in {
+    from { transform: scale(0.3); }
+    to   { transform: scale(1); }
+}
+
+/* ---------- Gemeinsam fuer die neuen Tests ---------- */
+
+.game-info {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+.game-info b {
+    color: white;
+}
+
+.good { color: #4caf50 !important; }
+.bad  { color: #ff5252 !important; }
+
+/* ---------- Test 4: Go / No-Go ---------- */
+
+.gng-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 380px;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.gng-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: #2a2a2a;   /* grau = Pause */
+}
+
+.gng-circle.green { background-color: #2e9d4a; }
+.gng-circle.red   { background-color: #c62828; }
+
+.gng-text {
+    min-height: 44px;
+    margin: 0;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+/* ---------- Test 5: Perfect Timing ---------- */
+
+.timing-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 380px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.timing-clock {
+    font-size: 96px;
+    font-weight: bold;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.timing-text {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+/* ---------- Test 6: Tracking ---------- */
+
+.track-field {
+    position: relative;
+    height: 420px;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: crosshair;
+    user-select: none;
+    touch-action: none;  /* auf dem Handy nicht scrollen beim Ziehen */
+}
+
+.track-target {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #c62828;
+    border: 3px solid #ff8a80;
+}
+
+.track-target.hit {
+    background-color: #2e9d4a;
+    border-color: #a5d6a7;
+}
+
+.track-start {
+    margin-top: 50px;
+    font-size: 18px;
+    color: #aaaaaa;
+    pointer-events: none;
+}
+
+/* ---------- Test 7: Sequence Memory ---------- */
+
+.seq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: min(360px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.seq-tile {
+    border: none;
+    border-radius: 10px;
+    background-color: #2b5d8a;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.seq-tile.lit   { background-color: white; }
+.seq-tile.wrong { background-color: #c62828; }
+
+/* ---------- Test 8: Chimp Test ---------- */
+
+.chimp-grid {
+    display: grid;
+    gap: 8px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.chimp-cell {
+    aspect-ratio: 1;
+}
+
+.chimp-box {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #4fa3ff;
+    border-radius: 8px;
+    background-color: transparent;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.chimp-box:hover {
+    background-color: #1e3a52;
+}
+
+/* nach dem Klick auf die 1: Zahlen verdecken */
+.chimp-grid.hidden-numbers .chimp-box {
+    color: transparent;
+    background-color: white;
+    border-color: white;
+}
+
+.chimp-box.wrong {
+    background-color: #c62828 !important;
+    border-color: #c62828 !important;
+    color: white !important;
+}
+
+/* ---------- Test 9: Stroop Test ---------- */
+
+.stroop-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 220px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.stroop-word {
+    font-size: 72px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.stroop-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Knoepfe absichtlich ohne Farbe, sonst waere es zu leicht */
+.stroop-button {
+    padding: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #383838;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.stroop-button:hover {
+    background-color: #4a4a4a;
+}
+
+/* ---------- Gemeinsam: Spielfeld mit Zeichenflaeche (canvas) ---------- */
+
+.play-field {
+    position: relative;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;  /* auf dem Handy nicht scrollen beim Zeichnen */
+}
+
+.play-canvas {
+    display: block;
+    width: 100%;
+    cursor: crosshair;
+}
+
+.play-canvas.no-cursor {
+    cursor: none;
+}
+
+/* zwei grosse Antwort-Knoepfe (Flanker, Regelwechsel) */
+.answer-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer-button {
+    padding: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #383838;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.answer-button:hover {
+    background-color: #4a4a4a;
+}
+
+/* ---------- Test 10: F1-Startampel ---------- */
+
+.f1-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    height: 380px;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.f1-lights {
+    display: flex;
+    gap: 18px;
+    padding: 20px 26px;
+    background-color: #0a0a0a;
+    border-radius: 14px;
+}
+
+.f1-lamp {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #3a1515;   /* aus */
+}
+
+.f1-lamp.on {
+    background-color: #ff2a2a;
+    box-shadow: 0 0 25px #ff2a2a;
+}
+
+.f1-text {
+    min-height: 22px;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+/* ---------- Test 12: Rhythmus ---------- */
+
+.rhythm-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    height: 380px;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.rhythm-dot {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #2a2a2a;
+    transition: transform 0.05s;
+}
+
+.rhythm-dot.on  { background-color: #4fa3ff; transform: scale(1.15); }
+.rhythm-dot.tap { background-color: #4caf50; transform: scale(1.1); }
+
+.rhythm-text {
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+/* ---------- Test 17: Flanker ---------- */
+
+.flanker-arrows {
+    font-size: 72px;
+    font-weight: bold;
+    letter-spacing: 6px;
+}
+
+/* ---------- Test 19: Peripheres Sehen ---------- */
+
+.periph-field {
+    position: relative;
+    height: 420px;
+    background-color: #1c1c1c;
+    border: 1px solid #444444;
+    border-radius: 12px;
+    user-select: none;
+}
+
+.periph-center,
+.periph-spot {
+    position: absolute;
+    transform: translate(-50%, -50%);   /* Mittelpunkt liegt auf left/top */
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.periph-center {
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border: none;
+}
+
+.periph-center.active {
+    background-color: #4fa3ff;
+}
+
+.periph-spot {
+    width: 46px;
+    height: 46px;
+    background-color: transparent;
+    border: 2px solid #333333;
+}
+
+.periph-spot.flash { background-color: white; border-color: white; }
+.periph-spot.right { background-color: #2e9d4a; border-color: #2e9d4a; }
+.periph-spot.wrong { background-color: #c62828; border-color: #c62828; }
+
+/* ---------- Test 20: Regelwechsel ---------- */
+
+.switch-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    height: 260px;
+    margin-bottom: 20px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 12px;
+}
+
+.switch-rule {
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.switch-rule.color { background-color: #6a1b9a; }
+.switch-rule.shape { background-color: #00695c; }
+
+.switch-shape {
+    width: 110px;
+    height: 110px;
+}
+
+.switch-shape.circle { border-radius: 50%; }
+.switch-shape.square { border-radius: 8px; }
+.switch-shape.blue   { background-color: #4fa3ff; }
+.switch-shape.orange { background-color: #ff9800; }
+
+/* ---------- Kleine Bildschirme ---------- */
+
+@media (max-width: 700px) {
+    .test-grid { grid-template-columns: repeat(2, 1fr); }
+    .top-bar { padding: 15px; }
+    .back-button, .header-placeholder { width: auto; }
+    .header-placeholder { display: none; }
+    .stroop-buttons { grid-template-columns: repeat(2, 1fr); }
+    .timing-clock { font-size: 64px; }
+    .stroop-word { font-size: 48px; }
+    .flanker-arrows { font-size: 44px; }
+    .f1-lamp { width: 44px; height: 44px; }
+    .f1-lights { gap: 10px; padding: 14px; }
+}
+
+@media (max-width: 450px) {
+    .test-grid { grid-template-columns: 1fr; }
+}

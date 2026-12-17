@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Benchmark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <a href="../../index.html" class="back-button">← Back to Home</a>
+        <h1>Human Benchmark</h1>
+        <div class="header-placeholder"></div>
+    </header>
+
+    <!-- Uebersicht mit allen Tests -->
+    <main id="hub">
+        <p class="subtitle">Test your reaction time and coordination</p>
+        <div class="test-grid" id="test-grid"></div>
+    </main>
+
+    <!-- Ansicht fuer einen einzelnen Test -->
+    <main id="test-view" hidden>
+        <div class="test-header">
+            <button id="back-to-hub" class="small-button">← All tests</button>
+            <h2 id="test-title"></h2>
+            <span class="best">Best: <b id="test-best">–</b></span>
+        </div>
+        <div id="test-area"></div>
+    </main>
+
+    <!-- main.js zuerst: dort stehen die gemeinsamen Funktionen -->
+    <script src="js/main.js"></script>
+    <script src="js/reaction.js"></script>
+    <script src="js/color.js"></script>
+    <script src="js/aim.js"></script>
+    <script src="js/gonogo.js"></script>
+    <script src="js/timing.js"></script>
+    <script src="js/tracking.js"></script>
+    <script src="js/sequence.js"></script>
+    <script src="js/chimp.js"></script>
+    <script src="js/stroop.js"></script>
+    <script src="js/f1.js"></script>
+    <script src="js/intercept.js"></script>
+    <script src="js/rhythm.js"></script>
+    <script src="js/wire.js"></script>
+    <script src="js/circle.js"></script>
+    <script src="js/mirror.js"></script>
+    <script src="js/dual.js"></script>
+    <script src="js/flanker.js"></script>
+    <script src="js/mot.js"></script>
+    <script src="js/peripheral.js"></script>
+    <script src="js/switching.js"></script>
+</body>
+</html>

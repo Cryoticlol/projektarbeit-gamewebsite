@@ -31,6 +31,14 @@ function formatFactNumber(value, fact) {
     return isYear ? String(value) : numberFormat.format(value);
 }
 
+function formatEstimateOffset(guess, fact) {
+    const difference = Number(Math.abs(guess - fact.answer).toPrecision(15));
+    const pluralUnit = fact.unit === "year" ? "years" : fact.unit;
+    const singularUnits = { years: "year", squares: "square", animals: "animal", people: "person", minutes: "minute" };
+    const unit = difference === 1 && Object.hasOwn(singularUnits, pluralUnit) ? singularUnits[pluralUnit] : pluralUnit;
+    return `${numberFormat.format(difference)}${unit ? ` ${unit}` : ""}`;
+}
+
 // Fehlerhafte Facts überspringen, damit die übrigen Fragen spielbar bleiben.
 function isValidFact(fact) {
     if (!fact || typeof fact.question !== "string" || !fact.question.trim()) return false;
@@ -89,14 +97,15 @@ function showQuestion() {
 
     const fact = questions[questionIndex];
     const isEstimate = fact.type === "estimate";
+    const hasInlineReference = !isEstimate && fact.question.includes("{reference}");
+    const reference = isEstimate ? "" : formatFactNumber(fact.reference, fact);
     questionContent.hidden = false;
-    questionTitle.textContent = fact.question;
+    questionTitle.textContent = hasInlineReference
+        ? fact.question.replaceAll("{reference}", reference)
+        : fact.question;
     questionProgress.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
-    referenceNumber.hidden = isEstimate;
-    referenceNumber.textContent = "";
-    if (!isEstimate) {
-        referenceNumber.textContent = formatFactNumber(fact.reference, fact);
-    }
+    referenceNumber.hidden = isEstimate || hasInlineReference;
+    referenceNumber.textContent = hasInlineReference ? "" : reference;
     answerChoices.hidden = isEstimate;
     estimateForm.hidden = !isEstimate;
     estimateInput.value = "";
@@ -104,10 +113,11 @@ function showQuestion() {
     estimateUnit.textContent = fact.unit || "";
     checkEstimate.disabled = false;
 
+    questionKind.hidden = fact.type === "comparison";
     if (isEstimate) {
         questionKind.textContent = "Your estimate";
     } else {
-        questionKind.textContent = fact.type === "timeline" ? "Before or after?" : "Higher or lower?";
+        questionKind.textContent = fact.type === "timeline" ? "Before or after?" : "";
     }
 
     const labels = fact.type === "timeline" ? ["Before", "After"] : ["Lower", "Higher"];
@@ -180,8 +190,8 @@ function handleEstimate(event) {
     const fact = questions[questionIndex];
     const unit = fact.unit && fact.unit !== "year" ? ` ${fact.unit}` : "";
     const result = getEstimateFeedback(guess, fact.answer);
-    let text = `The answer is ${formatFactNumber(fact.answer, fact)}${unit}.`;
-    if (guess !== fact.answer) text += ` Your estimate was ${formatFactNumber(guess, fact)}${unit}.`;
+    let text = `The correct answer is ${formatFactNumber(fact.answer, fact)}${unit}.`;
+    if (guess !== fact.answer) text += ` Your estimate was ${formatEstimateOffset(guess, fact)} off.`;
     if (fact.explanation) text += ` ${fact.explanation}`;
     showFeedback(result.title, text);
     estimateCloseness.textContent = `${result.closeness}%`;

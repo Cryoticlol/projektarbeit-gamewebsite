@@ -9,6 +9,8 @@
  *   "estimate"   = Eine Zahl schätzen
  *
  * question:    Der Text auf der Karte, auf Englisch.
+ *              {reference} setzt den Vergleichswert direkt in den Text ein
+ *              (bei timeline und comparison). Die separate Zahl entfällt dann.
  * reference:   Die angezeigte Vergleichszahl (bei estimate weglassen).
  * answer:      Die tatsächliche Zahl, ohne Anführungszeichen.
  * explanation: Ein kurzer Erklärungstext nach der Antwort (optional).
@@ -22,19 +24,19 @@
 const FACTS = [
     {
         type: "timeline",
-        question: "Founding of today's HKA, originally known as 'Großherzhogliche Badische Baugewerkschule'",
+        question: "The Founding of today's HKA, originally known as 'Großherzhogliche Badische Baugewerkschule', was in",
         reference: 1854,
         answer: 1878,
     },
     {
         type: "timeline",
-        question: "Prof. Vogelsang first joining HKA",
+        question: "Prof. Vogelsang first joined HKA in",
         reference: 2008,
         answer: 2001,
     },
     {
         type: "timeline",
-        question: "Start of the Thirty Years' War",
+        question: "The Thirty Years' War started in",
         reference: 1474,
         answer: 1618,
     },
@@ -52,14 +54,14 @@ const FACTS = [
     },
     {
         type: "comparison",
-        question: "How many people rougly live in Indonesia as of 2026",
+        question: "Indonesia has roughly {reference} inhabitants in 2026.",
         reference: 220000000,
         answer: 288000000,
         unit: "squares",
     },
         {
         type: "comparison",
-        question: "How many students did HKA have in the Winter Semester 2024/25",
+        question: "HKA had {reference} students in the Winter Semester 2024/25",
         reference: 6436,
         answer: 7107,
         unit: "squares",

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare years and numbers, make an estimate, and check the facts.">
+    <title>FactCheck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="factcheck.css">
+    <script src="facts.js" defer></script>
+    <script src="wikidata.js" defer></script>
+    <script src="factcheck.js" defer></script>
+</head>
+<body>
+    <main class="game-page">
+        <a class="back-link" href="../../index.html">Games</a>
+
+        <header class="game-header">
+            <h1>FactCheck</h1>
+            <div class="game-filters">
+                <label class="mode-picker">
+                    Topic
+                    <span class="select-wrapper">
+                        <select id="game-topic">
+                            <option value="all">All topics</option>
+                            <option value="films">Films</option>
+                            <option value="history">History</option>
+                            <option value="geography">Geography</option>
+                        </select>
+                    </span>
+                </label>
+                <label class="mode-picker">
+                    Mode
+                    <span class="select-wrapper">
+                        <select id="game-mode">
+                            <option value="timeline">Timeline</option>
+                            <option value="numbers">Numbers</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <section class="fact-card" aria-label="Quiz card">
+            <div class="card-message" id="loading-state" role="status">
+                <h2>Finding your next facts…</h2>
+                <p>Loading questions from Wikidata.</p>
+            </div>
+            <div id="question-content" hidden>
+                <div class="question-meta">
+                    <p class="question-kind" id="question-kind">Before or after?</p>
+                    <p class="question-progress" id="question-progress"></p>
+                </div>
+                <h2 id="question-title"></h2>
+                <p class="reference-number" id="reference-number"></p>
+
+                <div class="answer-choices" id="answer-choices" role="group" aria-label="Choose an answer">
+                    <button class="answer-button" type="button" data-answer="0">Before</button>
+                    <button class="answer-button" type="button" data-answer="1">After</button>
+                </div>
+
+                <form class="estimate-form" id="estimate-form" hidden>
+                    <label for="estimate-input">Your estimate <span class="estimate-unit" id="estimate-unit"></span></label>
+                    <div class="estimate-controls">
+                        <input id="estimate-input" type="number" inputmode="decimal" min="0" step="any" required placeholder="Enter a number" autocomplete="off">
+                        <button class="primary-button" id="check-estimate" type="submit">Check answer</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-message" id="empty-state" hidden>
+                <h2>No questions yet</h2>
+                <p>Choose another topic or mode to keep playing.</p>
+            </div>
+            <div class="card-message" id="round-complete" hidden>
+                <h2>Round complete</h2>
+                <p>Ready for another set of facts?</p>
+                <button class="primary-button" id="play-again" type="button">Play again</button>
+            </div>
+        </section>
+
+        <div class="feedback" id="feedback" hidden>
+            <div class="feedback-copy" role="status" aria-atomic="true">
+                <h3 id="feedback-title"></h3>
+                <p id="feedback-text"></p>
+                <a class="fact-source" id="fact-source" target="_blank" rel="noopener noreferrer" hidden>Source on Wikidata</a>
+            </div>
+            <button class="primary-button" id="next-question" type="button">Next question</button>
+        </div>
+
+        <div class="data-status" role="status">
+            <p id="data-message"></p>
+            <button class="text-button" id="retry-loading" type="button" hidden>Try Wikidata again</button>
+        </div>
+
+        <details class="help">
+            <summary>How to play</summary>
+            <ul>
+                <li><strong>Timeline</strong> — decide whether an event happened before or after the year on the card.</li>
+                <li><strong>Numbers</strong> — compare a number with the value on the card, or enter your own estimate.</li>
+                <li><strong>Mixed</strong> — play all question types in a shuffled order.</li>
+                <li>Answer a question to reveal the fact, then continue to the next card.</li>
+                <li>Each round has up to ten questions. Films cover release years and running times; History covers wars and battles; Geography covers mountains and first ascents.</li>
+                <li>Facts come from Wikidata. Check the source after answering; saved questions are used if the service is unavailable.</li>
+            </ul>
+        </details>
+        <noscript><p>Enable JavaScript to play FactCheck.</p></noscript>
+    </main>
+</body>
+</html>

@@ -12,7 +12,7 @@
  * reference:   Die angezeigte Vergleichszahl (bei estimate weglassen).
  * answer:      Die tatsächliche Zahl, ohne Anführungszeichen.
  * explanation: Ein kurzer Erklärungstext nach der Antwort (optional).
- * unit:        Die Einheit, zum Beispiel "minutes" (optional).
+ * unit:        Die Einheit, zum Beispiel "minutes" (optional). Für Jahreszahlen: "year".
  *
  * Bei timeline und comparison müssen answer und reference verschieden sein.
  * Für Schätzfragen ist answer eine nicht negative Zahl.
@@ -22,7 +22,7 @@
 const FACTS = [
     {
         type: "timeline",
-        question: "Founding of today's HKA, back then 'Großherzhogliche Badische Baugewerkschule'",
+        question: "Founding of today's HKA, originally known as 'Großherzhogliche Badische Baugewerkschule'",
         reference: 1854,
         answer: 1878,
     },

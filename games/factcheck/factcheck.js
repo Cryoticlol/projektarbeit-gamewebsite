@@ -26,6 +26,11 @@ let questions = [];
 let questionIndex = 0;
 let answered = false;
 
+function formatFactNumber(value, fact) {
+    const isYear = fact.type === "timeline" || fact.unit === "year";
+    return isYear ? String(value) : numberFormat.format(value);
+}
+
 // Fehlerhafte Facts überspringen, damit die übrigen Fragen spielbar bleiben.
 function isValidFact(fact) {
     if (!fact || typeof fact.question !== "string" || !fact.question.trim()) return false;
@@ -90,7 +95,7 @@ function showQuestion() {
     referenceNumber.hidden = isEstimate;
     referenceNumber.textContent = "";
     if (!isEstimate) {
-        referenceNumber.textContent = fact.type === "timeline" ? String(fact.reference) : numberFormat.format(fact.reference);
+        referenceNumber.textContent = formatFactNumber(fact.reference, fact);
     }
     answerChoices.hidden = isEstimate;
     estimateForm.hidden = !isEstimate;
@@ -136,8 +141,8 @@ function handleChoice(selectedIndex) {
     const isCorrect = selectedIndex === correctIndex;
     if (!isCorrect) answerButtons[selectedIndex].classList.add("is-incorrect");
 
-    const unit = fact.unit ? ` ${fact.unit}` : "";
-    const explanation = fact.explanation || `The answer is ${numberFormat.format(fact.answer)}${unit}.`;
+    const unit = fact.unit && fact.unit !== "year" ? ` ${fact.unit}` : "";
+    const explanation = fact.explanation || `The answer is ${formatFactNumber(fact.answer, fact)}${unit}.`;
     showFeedback(isCorrect ? "Correct!" : "Not quite.", explanation);
 }
 
@@ -173,10 +178,10 @@ function handleEstimate(event) {
     if (!Number.isFinite(guess) || guess < 0) return;
 
     const fact = questions[questionIndex];
-    const unit = fact.unit ? ` ${fact.unit}` : "";
+    const unit = fact.unit && fact.unit !== "year" ? ` ${fact.unit}` : "";
     const result = getEstimateFeedback(guess, fact.answer);
-    let text = `The answer is ${numberFormat.format(fact.answer)}${unit}.`;
-    if (guess !== fact.answer) text += ` Your estimate was ${numberFormat.format(guess)}${unit}.`;
+    let text = `The answer is ${formatFactNumber(fact.answer, fact)}${unit}.`;
+    if (guess !== fact.answer) text += ` Your estimate was ${formatFactNumber(guess, fact)}${unit}.`;
     if (fact.explanation) text += ` ${fact.explanation}`;
     showFeedback(result.title, text);
     estimateCloseness.textContent = `${result.closeness}%`;

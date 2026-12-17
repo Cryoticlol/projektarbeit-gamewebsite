@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare years and numbers, make an estimate, and check the facts.">
+    <title>FactCheck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="factcheck.css">
+    <script src="facts.js" defer></script>
+    <script src="factcheck.js" defer></script>
+</head>
+<body>
+    <main class="game-page">
+        <a class="back-link" href="../../index.html">Games</a>
+
+        <header class="game-header">
+            <h1>FactCheck</h1>
+            <label class="mode-picker">
+                Mode
+                <span class="select-wrapper">
+                    <select id="game-mode">
+                        <option value="timeline">Timeline</option>
+                        <option value="numbers">Numbers</option>
+                        <option value="mixed">Mixed</option>
+                    </select>
+                </span>
+            </label>
+        </header>
+
+        <section class="fact-card" aria-label="Quiz card">
+            <div id="question-content">
+                <div class="question-meta">
+                    <p class="question-kind" id="question-kind">Before or after?</p>
+                    <p class="question-progress" id="question-progress"></p>
+                </div>
+                <h2 id="question-title">The fall of the Berlin Wall</h2>
+                <p class="reference-number" id="reference-number">1987</p>
+
+                <div class="answer-choices" id="answer-choices" role="group" aria-label="Choose an answer">
+                    <button class="answer-button" type="button" data-answer="0">Before</button>
+                    <button class="answer-button" type="button" data-answer="1">After</button>
+                </div>
+
+                <form class="estimate-form" id="estimate-form" hidden>
+                    <label for="estimate-input">Your estimate <span class="estimate-unit" id="estimate-unit"></span></label>
+                    <div class="estimate-controls">
+                        <input id="estimate-input" type="number" inputmode="decimal" min="0" step="any" required placeholder="Enter a number" autocomplete="off">
+                        <button class="primary-button" id="check-estimate" type="submit">Check answer</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-message" id="empty-state" hidden>
+                <h2>No questions yet</h2>
+                <p>Choose another mode to keep playing.</p>
+            </div>
+            <div class="card-message" id="round-complete" hidden>
+                <h2>Round complete</h2>
+                <p>You've seen all the questions in this mode.</p>
+                <button class="primary-button" id="play-again" type="button">Play again</button>
+            </div>
+        </section>
+
+        <div class="feedback" id="feedback" hidden>
+            <div class="feedback-copy" role="status" aria-atomic="true">
+                <h3 id="feedback-title"></h3>
+                <p id="feedback-text"></p>
+                <div class="estimate-result" id="estimate-result" hidden>
+                    <div class="estimate-meter-label">
+                        <span id="estimate-meter-label">Closeness to the answer</span>
+                        <span id="estimate-closeness"></span>
+                    </div>
+                    <meter class="estimate-meter" id="estimate-meter" min="0" max="100" value="0" aria-labelledby="estimate-meter-label"></meter>
+                </div>
+            </div>
+            <button class="primary-button" id="next-question" type="button">Next question</button>
+        </div>
+
+        <details class="help">
+            <summary>How to play</summary>
+            <ul>
+                <li><strong>Timeline</strong> — decide whether an event happened before or after the year on the card.</li>
+                <li><strong>Numbers</strong> — compare a number with the value on the card, or enter your own estimate.</li>
+                <li>Estimates within 10% get “Very close!”, within 25% “Good guess!”. An exact answer earns “Perfect!”. The bar shows how close your guess was.</li>
+                <li><strong>Mixed</strong> — play all question types in a shuffled order.</li>
+                <li>Answer a question to reveal the fact, then continue to the next card.</li>
+            </ul>
+        </details>
+        <noscript><p>Enable JavaScript to play FactCheck.</p></noscript>
+    </main>
+</body>
+</html>
